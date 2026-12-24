@@ -1,0 +1,9 @@
+CREATE TABLE [dbo].[Events] (
+    [IdEvent]		INT         IDENTITY(1,1)    NOT NULL,
+    [Name]      NVARCHAR (100)  NULL,
+    [City]      NVARCHAR (50)   NULL,
+    [EventDate] DATETIME2 (0)   NULL,
+    [Capacity]  INT             NULL,
+    [Price]     DECIMAL (10, 2) NULL,
+    PRIMARY KEY CLUSTERED ([IdEvent] ASC)
+);

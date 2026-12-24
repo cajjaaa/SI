@@ -1,0 +1,70 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject EventService EventService
+
+<h1>Dogadjaji</h1>
+
+<a class="btn btn-primary mb-3" href="add">+ Novi dogadjaj</a>
+
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Dogadjaj</th>
+            <th>Grad</th>
+            <th>Datum</th>
+            <th>Kapacitet</th>
+            <th>Cena</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Event e in events)
+        {
+            <tr>
+                <td>@e.Name</td>
+                <td>@e.City</td>
+                <td>@e.EventDate.ToString("dd.MM.yyyy.")</td>
+                <td>@e.Capacity</td>
+                @if (e.Price == 0)
+                {
+                    <td>besplatno</td>
+                }
+                else
+                {
+                    <td>@e.Price.ToString("N0") din</td>
+                }
+                <td>
+                    <button class="btn btn-sm btn-outline-danger"
+                            @onclick="() => Delete(e.IdEvent)">
+                        Obriši
+                    </button>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+<p class="fs-5">
+    Ukupan broj dogadjaja:
+    <strong>@events.Count().ToString()</strong>
+</p>
+
+
+
+@code {
+    private List<Event> events = new List<Event>();
+
+    protected override void OnInitialized()
+    {
+        events = EventService.GetAllEvents();
+    }
+
+    private void Delete(int idRental)
+    {
+        EventService.Delete(idRental);
+        events = EventService.GetAllEvents();     // ponovo učitaj tabelu
+    }
+} 

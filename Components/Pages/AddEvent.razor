@@ -1,0 +1,54 @@
+﻿@page "/add"
+@rendermode InteractiveServer
+@inject EventService RentalService
+@inject NavigationManager Navigation
+
+<PageTitle>Novi dogadjaj</PageTitle>
+<h1>Novi dogadjaj</h1>
+
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div style="max-width: 400px">
+    <label class="form-label">Dogadjaj</label>
+    <input class="form-control mb-2" @bind="form.Name" />
+    <label class="form-label">Grad</label>
+    <input class="form-control mb-2" @bind="form.City" />
+    <label class="form-label">Datum</label>
+    <input class="form-control mb-2" type="date" @bind="form.EventDate" />
+    <label class="form-label">Kapacitet</label>
+    <input class="form-control mb-2" type="number" @bind="form.Capacity" />
+    <label class="form-label">Cena</label>
+    <input class="form-control mb-3" type="number" @bind="form.Price" />
+
+    @* cena se računa u BusinessLayer-u, posle izmene broja dana ili cene *@
+    @* <p>
+        Ukupno za plaćanje:
+        <strong>@RentalService.CalculateTotal(form).ToString("N0") din</strong>
+    </p> *@
+    <button class="btn btn-primary" @onclick="Save">Sačuvaj</button>
+</div>
+
+
+
+@code {
+    private Event form = new Event { EventDate = DateTime.Today, Capacity = 1 };
+    private string? errorMessage;
+    private void Save()
+    {
+        try
+        {
+            RentalService.Add(form);
+            Navigation.NavigateTo("/");     // nazad na tabelu
+        }
+
+        catch (ArgumentException ex)
+        {
+            errorMessage = ex.Message;      // poruka iz BusinessLayer-a
+        }
+
+    }
+
+} 
