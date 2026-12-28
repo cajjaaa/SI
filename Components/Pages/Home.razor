@@ -1,0 +1,81 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject PozajmicaService PozajmicaService
+
+<h1>Pozajmice</h1>
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Knjiga</th>
+            <th>Broj strana</th>
+            <th>Clan</th>
+            <th>Datum pozajmljivanja</th>
+            <th>Rok vracanja</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Pozajmica p in pozajmice)
+        {
+            <tr>
+                <td>@p.NazivKnjige</td>
+                <td>@p.BrojStrana</td>
+                <td>@p.ImeClana</td>
+                <td>@p.DatumPozajmice.ToString("dd.MM.yyyy.")</td>
+                <td>@p.RokVracanja.ToString("dd.MM.yyyy.")</td>
+                @if (p.Vracena.Equals(true))
+                {
+                    <td>vracena</td>
+                }
+                else
+                {
+                    <td>nije vracena</td>
+                }
+                <td>
+                    <button class="btn btn-sm btn-outline-danger"
+                            @onclick="() => Delete(p)">
+                        Obriši
+                    </button>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<button class="btn btn-sm btn-outline-secondary"
+        @onclick="() =>  pozajmice = PozajmicaService.GetAllPozajmiceSorted()">
+    Sortiraj
+</button>
+
+
+@code {
+    private string? errorMessage;
+    private List<Pozajmica> pozajmice = new List<Pozajmica>();
+
+    protected override void OnInitialized()
+    {
+        pozajmice = PozajmicaService.GetAllPozajmice();
+    }
+
+    private void Delete(Pozajmica p)
+    {
+        try
+        {
+            PozajmicaService.Delete(p);
+            pozajmice = PozajmicaService.GetAllPozajmice();
+        }
+        catch (ArgumentException ex)
+        {
+            errorMessage = ex.Message; 
+        }
+    }
+
+} 

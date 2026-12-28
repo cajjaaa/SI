@@ -1,0 +1,10 @@
+CREATE TABLE [dbo].[Pozajmice]
+(
+	[Id] INT NOT NULL identity(1,1) PRIMARY KEY, 
+    [NazivKnjige] NVARCHAR(150) NOT NULL, 
+    [BrojStrana] INT NOT NULL, 
+    [ImeClana] NVARCHAR(100) NOT NULL, 
+    [DatumPozajmice] DATE NOT NULL, 
+    [RokVracanja] DATE NOT NULL, 
+    [Vracena] BIT NOT NULL
+)
